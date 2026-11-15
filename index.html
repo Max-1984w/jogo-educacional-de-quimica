@@ -32,11 +32,59 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:6px;bor
 .wrap{overflow-x:auto}.err{color:var(--bad)}.ok{color:var(--ac)}.code{font:700 1.1rem monospace;word-break:break-all;color:var(--ac2)}
 .w{width:80px;margin:0}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.pad{display:none;gap:8px;margin-top:12px}body.touch .pad{display:flex}.pad button{width:auto;flex:1;margin:0;padding:18px 0;touch-action:none;user-select:none}
+
+/* canvas do jogo */
+.gc{width:100%;display:block;margin-top:12px;border:2px solid var(--ln);box-shadow:6px 6px 0 var(--ac2);background:#000;image-rendering:pixelated}
+/* controles na tela (estilo emulador / Free Fire) */
+.pad{display:none}
+body.touch .pad{display:block;position:fixed;inset:0;pointer-events:none;z-index:40}
+.pad button,.pad button:hover:not(:disabled){position:absolute;margin:0;padding:0;width:72px;height:72px;border-radius:50%!important;border:3px solid rgba(255,255,255,.55);background:rgba(20,10,40,.5);color:#fff;font:700 11px/1.15 Arial,sans-serif;letter-spacing:.4px;text-transform:uppercase;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;display:grid;place-items:center;align-content:center;opacity:.82;box-shadow:0 0 0 3px rgba(0,0,0,.25)}
+.pad button.on,.pad button:active{background:rgba(184,255,26,.6);border-color:#b8ff1a;color:#050308;opacity:1;transform:scale(.93)}
+.pad #tl,.pad #tr{font-size:30px;width:76px;height:76px;bottom:26px}
+.pad #tl{left:calc(18px + env(safe-area-inset-left,0px))}
+.pad #tr{left:calc(106px + env(safe-area-inset-left,0px))}
+.pad #tc{left:calc(60px + env(safe-area-inset-left,0px));bottom:116px;width:58px;height:58px;font-size:9px}
+.pad #tj{right:calc(20px + env(safe-area-inset-right,0px));bottom:28px;width:92px;height:92px;font-size:12px}
+.pad #ta{right:calc(126px + env(safe-area-inset-right,0px));bottom:34px;width:78px;height:78px}
+.pad #tz{right:calc(56px + env(safe-area-inset-right,0px));bottom:132px;width:66px;height:66px}
+.pad button br{display:block;content:"";margin-top:2px}
+/* jogo deitado no celular */
+body.touch:has(#cv){overflow:hidden;overscroll-behavior:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#000}
+body.touch:has(#cv) main{max-width:none;padding:0}
+body.touch:has(#cv) main>h1,body.touch:has(#cv) main>p{display:none}
+body.touch:has(#cv) .gc{width:min(100vw,200vh);width:min(100vw,200dvh);margin:0 auto;border:0;box-shadow:none}
+body.touch:has(#cv) .seg{position:fixed;top:0;left:0;right:0;margin:0;gap:2px;z-index:20}
+body.touch:has(#cv) .seg i{height:5px}
+body.touch:has(#cv) #dl{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);width:auto;margin:0;z-index:45}
+body.touch:has(#cv) #tskip{position:fixed;top:14px;left:8px;width:auto;margin:0;padding:6px 10px;font-size:.8rem;z-index:45}
+body.touch:has(#cv) #mute{opacity:.55;padding:3px 8px;font-size:.65rem;z-index:35;top:auto!important;right:auto!important;left:50%;bottom:8px;transform:translateX(-50%)}
+#ov .card{max-width:720px}
+body.touch #ov{padding:10px 12px 18px!important}
+body.touch #ov .card{padding:14px;margin:0 auto}
+#rot{display:none;position:fixed;inset:0;z-index:100;background:#050308;color:#f1ecf8;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font:700 1.15rem/1.5 Arial,sans-serif;padding:24px}
+#rot i{font-style:normal;font-size:72px;display:block;animation:rot90 1.8s ease-in-out infinite}
+@keyframes rot90{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait){body.touch:has(#cv) #rot{display:flex}}
+/* tela inicial pixel art */
+#mm{position:fixed;inset:0;z-index:30;background:#231049;overflow:hidden;font-family:'Press Start 2P',ui-monospace,Menlo,Consolas,monospace}
+#mbg{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+.mc{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,5vh,46px);padding:16px;text-align:center}
+.mt{display:flex;flex-direction:column;gap:.55em;color:#ff5c8a;font-size:clamp(18px,5.2vw,50px);line-height:1.15;letter-spacing:2px;text-shadow:1px 1px 0 #c03a72,2px 2px 0 #c03a72,3px 3px 0 #9a2a62,4px 4px 0 #9a2a62,5px 5px 0 #6e1c4c,6px 6px 0 #6e1c4c}
+.mo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(12px,3vh,22px);align-items:flex-start;color:#3fd0ff;font-size:clamp(11px,2.7vw,24px);text-shadow:2px 2px 0 #0f3a8c}
+.mo li{display:flex;align-items:center;gap:.9em;cursor:pointer;padding:.25em .4em;line-height:1.4;text-align:left}
+.mo .ar{flex:none;width:0;height:0;border-left:.85em solid transparent;border-top:.5em solid transparent;border-bottom:.5em solid transparent}
+.mo li.sel{color:#fff}
+.mo li.sel .ar{border-left-color:#fff;animation:mblink 1s steps(2,jump-none) infinite}
+@keyframes mblink{50%{opacity:.25}}
+.mh{margin:0;max-width:min(92vw,640px);min-height:3.6em;color:#d6c8ff;font-size:clamp(8px,1.5vw,12px);line-height:1.9;text-shadow:1px 1px 0 #1a0a40}
+@media (max-height:420px){.mc{gap:12px;justify-content:flex-start;padding-top:22px}.mt{font-size:clamp(14px,4.2vw,30px)}.mh{min-height:0}}
+
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
 <main id="app"></main>
+<div id="rot"><i>⟳</i><div>Gire o aparelho<br>para jogar na horizontal</div></div>
 <script>
 const INTRO="Na noite de Halloween, você entra na mansão abandonada do Dr. Eletrônio Von Atrakt, um cientista louco que roubou os elétrons da cidade para ressuscitar seus monstros. A porta se tranca atrás de você! Para fugir, é preciso abrir 10 portas assombradas, cada uma com uma pergunta de química. Cuidado: a mansão não avisa se você errou…";
 const Q=[
@@ -68,12 +116,62 @@ const norm=n=>n.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g
 function hash(s){let h=5381;for(const c of s+"ELETRO26")h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().padStart(5,"0").slice(-5)}
 const $=id=>document.getElementById(id),app=$("app");
 let st=null;
+let GPOFF=0;
+function gpad(){if(GPOFF||!navigator.getGamepads)return null;try{return[...navigator.getGamepads()].find(x=>x&&x.connected)||null}catch(e){GPOFF=1;return null}}
+let ACC=!!ls("acc");
 
+const MENUITEMS=()=>[{t:"JOGAR",h:"Entre com o seu nome e o seu código para começar a aventura."},{t:"MODO ACESSÍVEL: "+(ACC?"LIGADO":"DESLIGADO"),h:"Deixa o jogador invencível e tira os buracos das fases. Suas respostas e sua nota não mudam."}];
+let MSEL=0;
+function menu(){music("");stopGame();MSEL=0;
+app.innerHTML=`<div id="mm"><canvas id="mbg"></canvas><div class="mc"><div class="mt"><span>A MANSÃO</span><span>DO DR. ELETRÔNIO</span></div><ul class="mo" id="mo" role="menu"></ul><p class="mh" id="mh"></p></div></div>`;
+mRender();mBG();addEventListener("keydown",mKey)}
+function mRender(){const it=MENUITEMS(),tc=document.body.classList.contains("touch"),pt=matchMedia("(orientation:portrait)").matches;
+$("mo").innerHTML=it.map((o,k)=>`<li role="menuitem" data-k="${k}" class="${k===MSEL?"sel":""}"><i class="ar"></i><span>${o.t}</span></li>`).join("");
+$("mh").textContent=it[MSEL].h+(tc&&pt?" Gire o aparelho: o jogo é na horizontal.":"");
+[...$("mo").children].forEach(li=>{li.onpointerenter=e=>{if(e.pointerType==="mouse"&&MSEL!==+li.dataset.k){MSEL=+li.dataset.k;mRender()}};li.onclick=()=>{MSEL=+li.dataset.k;mAct()}})}
+function mMove(d){MSEL=(MSEL+d+MENUITEMS().length)%MENUITEMS().length;sfx("blip");mRender()}
+function mAct(){if(MSEL===0)mPlay();else{setAcc(!ACC);mRender()}}
+function mPlay(){sfx("confirm");
+if(document.body.classList.contains("touch")){try{const el=document.documentElement,pr=el.requestFullscreen&&el.requestFullscreen();if(pr&&pr.then)pr.then(()=>{try{screen.orientation.lock("landscape").catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
+home()}
+function mKey(e){if(!$("mm")){removeEventListener("keydown",mKey);return}
+const k=e.key;
+if(k==="ArrowUp"||k==="w"){e.preventDefault();mMove(-1)}
+else if(k==="ArrowDown"||k==="s"){e.preventDefault();mMove(1)}
+else if(MSEL===1&&(k==="ArrowLeft"||k==="ArrowRight"||k==="a"||k==="d")){e.preventDefault();setAcc(!ACC);mRender()}
+else if(k==="Enter"||k===" "||k==="e"){e.preventDefault();mAct()}}
+function mBG(){
+const cv=$("mbg"),c=cv.getContext("2d"),bg=document.createElement("canvas"),b=bg.getContext("2d");
+let W=0,H=0,S=4,e1=[],e2=[],e3=[],gp={u:0,d:0,a:0};
+const rn=(()=>{let h=12345;return()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296}})();
+const fit=()=>{S=innerWidth<700?3:4;W=Math.ceil(innerWidth/S);H=Math.ceil(innerHeight/S);cv.width=bg.width=W;cv.height=bg.height=H;
+ const edge=(base,amp)=>{const a=[];let v=0;for(let x=0;x<W;x++){if(x%3===0)v=Math.max(-amp,Math.min(amp,v+(rn()<.5?-1:1)));a.push(Math.round(base+v))}return a};
+ e1=edge(H*.3,2);e2=edge(H*.55,2);e3=edge(H*.74,1);
+ b.fillStyle="#5f45b3";b.fillRect(0,0,W,H);
+ for(let x=0;x<W;x++){b.fillStyle="#4a2f9c";b.fillRect(x,e1[x],1,H);b.fillStyle="#35186f";b.fillRect(x,e2[x],1,H);b.fillStyle="#231049";b.fillRect(x,e3[x],1,H)}
+ b.fillStyle="#3d2488";for(let y=e1[0]+3;y<e2[0]-2;y+=7)for(let x=(y/7%2)*4;x<W;x+=8)if(y>e1[x]+1&&y<e2[x]-1)b.fillRect(x,y,1,1)};
+fit();addEventListener("resize",fit);
+const COL=["#2e7bff","#9b59d0","#ff4d7d","#ffd93a","#c2358f"];
+const star=(x,y,L,col)=>{c.fillStyle=col;c.fillRect(x-L,y,L*2+1,1);c.fillRect(x,y-L,1,L*2+1);c.fillRect(x-1,y-1,3,3);c.globalAlpha=.35;c.fillRect(x-L+1,y-1,L*2-1,3);c.fillRect(x-1,y-L+1,3,L*2-1);c.globalAlpha=1;c.fillStyle="#fff";c.fillRect(x,y,1,1)};
+let last=0;
+const loop=t=>{if(!$("mbg")){removeEventListener("resize",fit);return}
+ requestAnimationFrame(loop);
+ const g=gpad();
+ if(g){const u=(g.axes[1]||0)<-.5||(g.buttons[12]&&g.buttons[12].pressed),d=(g.axes[1]||0)>.5||(g.buttons[13]&&g.buttons[13].pressed),a=(g.buttons[0]&&g.buttons[0].pressed)||(g.buttons[9]&&g.buttons[9].pressed);
+  if(u&&!gp.u)mMove(-1);if(d&&!gp.d)mMove(1);if(a&&!gp.a)mAct();gp={u,d,a}}
+ if(t-last<70)return;last=t;
+ c.drawImage(bg,0,0);
+ for(let i=0;i<14;i++){const x=Math.floor((Math.sin(t/900+i*7.3)*.5+.5)*W),y=Math.floor((Math.sin(t/1300+i*3.1)*.5+.5)*e1[Math.min(W-1,x)]);c.fillStyle="#b9a8ff";c.globalAlpha=.4+.4*Math.sin(t/300+i);c.fillRect(x,y,1,1)}
+ c.globalAlpha=1;
+ const n=9,y=Math.round(H*.9);
+ for(let i=0;i<n;i++){const x=Math.round(W*(i+.5)/n),L=Math.round(2+(Math.sin(t/350+i*1.7)*.5+.5)*3);star(x,y,L,COL[(i*2)%COL.length])}}
+requestAnimationFrame(loop)}
+function setAcc(v){ACC=!!v;ls("acc",ACC?1:0);sfx("click")}
 function home(msg=""){music("");
 app.innerHTML=`<h1>A Mansão do Dr. Eletrônio</h1><p style="color:var(--mut)">Prova bimestral de Química: eletronegatividade, 1º ano</p>
 <div class="card"><h2>Entrar na prova</h2><input id="nm" placeholder="Seu nome completo" autocomplete="off"><input id="cd" placeholder="Seu código (5 caracteres)" autocomplete="off" style="text-transform:uppercase">
 <div class="err">${msg}</div><button onclick="login()">Começar</button></div>
-<p><button class="sec" onclick="tLogin()">Área do professor</button></p>`}
+<p><button class="sec" onclick="menu()">Voltar ao menu</button><button class="sec" onclick="tLogin()">Área do professor</button></p>`}
 
 const SB="https://jzalzkcbsmvqjrycjdrx.supabase.co",KEY="sb_publishable_bmOzl_lwm0tAWEMf3barnQ_C-jEVBVB";
 async function rpc(fn,a){const r=await fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})});const t=await r.text();if(!r.ok)throw new Error(t||r.status);return t?JSON.parse(t):null}
@@ -165,7 +263,7 @@ function setMute(m){muted=m;ls("mute",m);if(MG)MG.gain.value=m?0:1;const b=$("mu
 const SW={"W": 28, "H": 30, "px": 5.7, "py": 24.8, "nat": -0.8445, "L": 32.7},BO={"W": 120, "H": 145, "cx": 66.2, "tx": 30.2, "ty": 33.4, "LY": 131};
 const SWI=new Image(),BI=new Image(),PI=new Image(),PC=new Image(),PB={"W": 22, "H": 40, "cx": 12.9, "hx": 20.2, "hy": 26.2, "LY": 29, "cy0": 12};let BR=null,BC=null;
 PI.src="data:image/png;base64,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";PC.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAoCAYAAAD6xArmAAABW0lEQVR42u2WQUsCQRiG3xl3cN0yJSsFhaVLdlTsYCd/gMega3QIFG/9kk527BbdOvUfunnoDyQRbEXgygZjg/N1SCJJXdIpEPa9fXzwzDvvN8MMEClSpEhzKh93F2bwSdCD3StaFMy+F7VcE5WtJslAA4pY+6FsxvHOep2kr+FLD8RBRqKoZRu0ae3BVx5SIofzbpkZAWecIpSSo4rMDK+WbVBp4wQv/XukRM4AdgTOOEXIQTCaJrFFYwAAno+7KKxVv8AaRgyDa62pkKxCysDoJeN/dXv5fuEUvf4TfOXBsdJL4PjfwAxsCaM4zF6HnuV65uL3YBFLoOV20HI7s6AzF7emNQiM2t0Sm9oOiyJ49yCEDcFtDEmNNZvbnenPQ8iM+d3zJVYSKTixNAbDt/Gu/unsM4ZwssU5Z7ePZ9QLPCgtIbiNwTBAPLY6cb83r8eoJI+iH0ekOfQBtFFrXJg586MAAAAASUVORK5CYII=";
-const NI=new Image(),NP={"W": 20, "H": 45};NI.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAtCAYAAACu/EtoAAAEkElEQVR42p2XX2hTVxjAfymdY5td0t1RWbi2C9LYP7akLzUqpe7BPuxPoCI6bHWISjdkWxGng2AfWmRsSlHYH0RlIFbQZQ4y64M+rFJm6lNjXVqNqyHpNcO6aKLbmLXk7iHew73JzU3YgXC+8+V8v/t93znfPefasGiSJKv5ulRKsVnZVFCiTYVGOVD1ClOhUQb6+0wfUlaTJFm9F72hfvXmSvG7F72hHhsaUq2gJT3suXze0AOWntqsPPR5Gwy6yTsxAOZST4vm01YMNtxWjaI84Uo6zQaHg0QmS609F1AikyWwkC0PqMG+/20OgJvPljLcVg3AtUhGQAGGHywWQC1zePPZUvyd7eydfATA2mY7iUyWRCbLlXSalhf+KshlAVBa/NsAAwqgtfYKNjgcbHA4CpyoNPNMUZ4A0NVez2uyC4D3N3axdd/n7Fi1HFmuEikomUO3vVr94A07ww8Wsf2bA08d/5LWvgMArKqyiQj0UUUzj2yGkCVJVjXYlXQagAbZxtjBDw3ySturfN3fx6YlOdNNSypwvqTitlerBTl86+UqEpmsePp4+xYR8nj7Fpoj6YIQtXwWLEoqpdgCC8b9FWl28MMX3/JQiRFpdhBpzhl2Hh7htvpYQBKZbHmVAnD1sx6h++6nMRYTfxBYyAontHmaE9al53QZdEv+jHNbfSxSUnbp6T2cCo0CEDgXBCATCmNf4wFg8OjxAmjRWh7o7xNGPqeLYDLGp6tXY1/jIXrxIv6Pd/BQidF5eMQArbQqvUwozPy+vZyZjeFK1gjYR93rAcQOsC49SVanQqNkQmH8HeuE3r7Gw6YtvpIv5koz2Kn+Qfwd6zg0/iv+jnXEk0l27t8FwD+vV/HJ3STcTZYGAkSnZ7jwe5ix+VkePn4i+p3P/w9O3OLQNT8AkckoN378xRrobmpk9OIF06dHp2cM4+Y2t7WHqZRie+fdjWpbvcsUGJy4BUCdvIy4cr/0ISVJstoxuB+A7bt34fF2sn33LoPB1m8OCtm/dlvBPqws5onHe4fWlnqmbt4RujOJy2JOZDJa3qJobfDoccNYD7v08zhn9wyVLj1JktV8Q4C33+sQut7aLgB83gaCE7dKhxxX7lMnLxOguHJfeATgc7rwbO7SpQdVD63IX2X/2m0FK3h2zxAD/X0ETh0BoLWlHgCPt7N0Dp9D1fwLU3R6BndTo8E7DSxJsvCy0qyWA6eO4G5qNGxmbdzaUo+7qVGsvpbLsg76ka7NApTfNHB+2KZAd1MjI12bBVTfTp84KeZEp2dE2EUrRbtxmV3j8mtaC9vSQ30IPZfPG14IepBe9nkbxJFhWimBc0ERyukTJ0U96z3S5PDEVUg8Lb5twhNX8Xg7ixvr+tyh/NS89CRJVoe7uxm7HobaF4svfR7AtbwGgGPXr5NKKTaDh70rXDlgnpEZoM7pzM19LvucLoKgmm6bk1u7Wb/aI2T9ODY3T53TKebqZcuN3bvCZTku67PizGzsf33TxJNJkQpDDrWc6MGaHE8mCyD6PjY3b/6C1S5IruU1YlK+rAdoOm2V/wM6WjUaMbp0JAAAAABJRU5ErkJggg==";
+const NI=new Image(),NP={"W": 20, "H": 47};NI.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAtCAYAAACu/EtoAAAEkElEQVR42p2XX2hTVxjAfymdY5td0t1RWbi2C9LYP7akLzUqpe7BPuxPoCI6bHWISjdkWxGng2AfWmRsSlHYH0RlIFbQZQ4y64M+rFJm6lNjXVqNqyHpNcO6aKLbmLXk7iHew73JzU3YgXC+8+V8v/t93znfPefasGiSJKv5ulRKsVnZVFCiTYVGOVD1ClOhUQb6+0wfUlaTJFm9F72hfvXmSvG7F72hHhsaUq2gJT3suXze0AOWntqsPPR5Gwy6yTsxAOZST4vm01YMNtxWjaI84Uo6zQaHg0QmS609F1AikyWwkC0PqMG+/20OgJvPljLcVg3AtUhGQAGGHywWQC1zePPZUvyd7eydfATA2mY7iUyWRCbLlXSalhf+KshlAVBa/NsAAwqgtfYKNjgcbHA4CpyoNPNMUZ4A0NVez2uyC4D3N3axdd/n7Fi1HFmuEikomUO3vVr94A07ww8Wsf2bA08d/5LWvgMArKqyiQj0UUUzj2yGkCVJVjXYlXQagAbZxtjBDw3ySturfN3fx6YlOdNNSypwvqTitlerBTl86+UqEpmsePp4+xYR8nj7Fpoj6YIQtXwWLEoqpdgCC8b9FWl28MMX3/JQiRFpdhBpzhl2Hh7htvpYQBKZbHmVAnD1sx6h++6nMRYTfxBYyAontHmaE9al53QZdEv+jHNbfSxSUnbp6T2cCo0CEDgXBCATCmNf4wFg8OjxAmjRWh7o7xNGPqeLYDLGp6tXY1/jIXrxIv6Pd/BQidF5eMQArbQqvUwozPy+vZyZjeFK1gjYR93rAcQOsC49SVanQqNkQmH8HeuE3r7Gw6YtvpIv5koz2Kn+Qfwd6zg0/iv+jnXEk0l27t8FwD+vV/HJ3STcTZYGAkSnZ7jwe5ix+VkePn4i+p3P/w9O3OLQNT8AkckoN378xRrobmpk9OIF06dHp2cM4+Y2t7WHqZRie+fdjWpbvcsUGJy4BUCdvIy4cr/0ISVJstoxuB+A7bt34fF2sn33LoPB1m8OCtm/dlvBPqws5onHe4fWlnqmbt4RujOJy2JOZDJa3qJobfDoccNYD7v08zhn9wyVLj1JktV8Q4C33+sQut7aLgB83gaCE7dKhxxX7lMnLxOguHJfeATgc7rwbO7SpQdVD63IX2X/2m0FK3h2zxAD/X0ETh0BoLWlHgCPt7N0Dp9D1fwLU3R6BndTo8E7DSxJsvCy0qyWA6eO4G5qNGxmbdzaUo+7qVGsvpbLsg76ka7NApTfNHB+2KZAd1MjI12bBVTfTp84KeZEp2dE2EUrRbtxmV3j8mtaC9vSQ30IPZfPG14IepBe9nkbxJFhWimBc0ERyukTJ0U96z3S5PDEVUg8Lb5twhNX8Xg7ixvr+tyh/NS89CRJVoe7uxm7HobaF4svfR7AtbwGgGPXr5NKKTaDh70rXDlgnpEZoM7pzM19LvucLoKgmm6bk1u7Wb/aI2T9ODY3T53TKebqZcuN3bvCZTku67PizGzsf33TxJNJkQpDDrWc6MGaHE8mCyD6PjY3b/6C1S5IruU1YlK+rAdoOm2V/wM6WjUaMbp0JAAAAABJRU5ErkJggg==";
 let RAYNEXT=0;const RAYDMG=2;
 SWI.src="data:image/png;base64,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";
 BI.onload=()=>{BR=mkc(BI.width,BI.height);const c=BR.getContext("2d");c.drawImage(BI,0,0);c.globalCompositeOperation="source-in";c.fillStyle="#ff5470";c.fillRect(0,0,BI.width,BI.height);BC=mkc(BI.width,BI.height);const d=BC.getContext("2d");d.drawImage(BI,0,0);d.globalCompositeOperation="source-in";d.fillStyle="#7fe9ff";d.fillRect(0,0,BI.width,BI.height)};
@@ -225,11 +323,11 @@ function buildBricks(){
   t.fillStyle="#2a0a66";t.fillRect(bx+30,by,2,16);t.fillRect(bx,by+14,32,2)}
  const g=t.createLinearGradient(0,0,0,80);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(20,0,60,.55)");t.fillStyle=g;t.fillRect(0,0,64,80)}
 function camOf(p,VW,maxx,lead){const t=Math.max(0,Math.min(p.x-VW*lead,maxx));p.cam=p.cam==null?t:p.cam+(t-p.cam)*.18;return p.cam}
-const GOOW=["#ffffff","#f4f1fa","#e3deee","#fbfbff"],GOOR=["#ff2a3d","#d3182c","#a50f20","#ff5566"];
-function boom(p,x,y,red){sfx("splat");const GC=red?GOOR:GOOW;
+const GC=["#ffffff","#f4f1fa","#e3deee","#fbfbff"];
+function boom(p,x,y){sfx("splat");
 for(let i=0;i<9;i++){const a=-Math.PI*(.1+.8*Math.random()),s=3+Math.random()*4.5;p.parts.push({x,y,vx:Math.cos(a)*s*(Math.random()<.5?-1:1),vy:Math.sin(a)*s-1,t:80+Math.floor(Math.random()*40),s:6+Math.floor(Math.random()*6),f:1,o:1,b:.35,c:GC[i%3]})}
 for(let i=0;i<34;i++){const a=Math.random()*6.283,s=1+Math.random()*5;p.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2.5,t:60+Math.floor(Math.random()*50),s:2+Math.floor(Math.random()*4),f:1,c:GC[i%4]})}
-p.rings.push({x,y,t:18,rd:red?1:0});if(p.shake!==undefined)p.shake=Math.max(p.shake||0,6)}
+p.rings.push({x,y,t:18});if(p.shake!==undefined)p.shake=Math.max(p.shake||0,6)}
 
 /* SALAO DO TRONO (fundo estatico + efeitos animados) */
 const HCOL=[20,300,580],HCYL=[[170,"#2ad4ff"],[440,"#b8ff1a"]],HCOIL=[355,620];
@@ -296,7 +394,7 @@ function genLevel(k){
  while(x<len+300){
   let rl=first?340:rr(230,470),fin=false;
   if(x+rl>lastStart){rl=len+300-x;fin=true}
-  so.push({x,y:320,w:rl,h:80});
+  const seg={x,y:320,w:rl,h:80};so.push(seg);
   if(!first&&x-lastCp>650){cps.push({x:x+24});lastCp=x}
   if(!first&&!fin){
    const f=r();let tube=false;
@@ -305,7 +403,7 @@ function genLevel(k){
    if(rl>=240&&r()<.5){const bx=Math.floor(x+rl*.6);so.push({x:bx,y:240,w:32,h:32,b:1},{x:bx+32,y:240,w:32,h:32,q:1},{x:bx+64,y:240,w:32,h:32,b:1});co.push({x:bx+42,y:216})}
    if(r()<.7)[0,1,2].forEach(i=>co.push({x:x+50+i*30,y:292}))}
   if(fin)break;
-  const g=rr(80,100+Math.min(k,5)*4);
+  const g=rr(80,100+Math.min(k,5)*4);if(ACC)seg.w=rl+g;
   [.2,.5,.8].forEach((d,j)=>co.push({x:Math.floor(x+rl+g*d)-6,y:j===1?215:240}));
   x+=rl+g;first=false}
  return {so,en,co,cps,len}}
@@ -314,20 +412,20 @@ function q(){if(st.i>=Q.length){if(!st.won)return startGate();stopGame();const d
 function hud(){$("pn").textContent=Math.min(st.i+1,Q.length);$("sg").innerHTML=Q.map((_,k)=>`<i class="${k<st.i?"d":k===st.i?"c":""}"></i>`).join("")}
 function ovShow(h){const o=$("ov");o.style.display="block";o.innerHTML=`<div class="card" style="max-width:720px;margin:0 auto">${h}</div>`}
 const OVDIV=`<div id="ov" style="display:none;position:fixed;inset:0;z-index:50;overflow:auto;background:rgba(5,3,8,.96);padding:calc(16px + env(safe-area-inset-top,0px)) 16px 32px"></div>`;
-const CVS=`<canvas id="cv" width="${GW}" height="${GH}" style="width:100%;display:block;margin-top:12px;border:2px solid var(--ln);box-shadow:6px 6px 0 var(--ac2);background:#000;image-rendering:pixelated"></canvas>`;
+const CVS=`<canvas id="cv" class="gc" width="${GW}" height="${GH}"></canvas>`;
 if(matchMedia("(pointer:coarse)").matches||"ontouchstart" in window)document.body.classList.add("touch");addEventListener("pointerdown",e=>{if(e.pointerType==="touch")document.body.classList.add("touch")},{passive:true});
-function bindPad(tb){for(const id in tb){const b=$(id);b.onpointerdown=e=>{e.preventDefault();if(G)G.k[tb[id]]=1};["onpointerup","onpointerleave","onpointercancel"].forEach(h=>b[h]=()=>{if(G)G.k[tb[id]]=0})}
+function bindPad(tb){for(const id in tb){const b=$(id);if(!b)continue;b.oncontextmenu=e=>e.preventDefault();b.onpointerdown=e=>{e.preventDefault();b.classList.add("on");if(G)G.k[tb[id]]=1};["onpointerup","onpointerleave","onpointercancel"].forEach(h=>b[h]=()=>{b.classList.remove("on");if(G)G.k[tb[id]]=0})}
 addEventListener("keydown",kd);addEventListener("keyup",ku)}
 function startGame(){
 if(st.i===0&&!st.intro&&!st.tutDone)return startGate(1);
 stopGame();music("level");
 app.innerHTML=`<h1>Fase <span id="pn"></span> de ${Q.length}</h1><div class="seg" id="sg"></div>${CVS}
-<div class="pad"><button class="sec" id="tl">Esquerda</button><button class="sec" id="tr">Direita</button><button class="sec" id="tc">Correr</button><button class="sec" id="ta">Espada</button><button class="sec" id="tz">Raio</button><button id="tj">Pular</button></div>
+<div class="pad"><button id="tl" aria-label="Esquerda">◀</button><button id="tr" aria-label="Direita">▶</button><button id="tc">Correr</button><button id="ta">⚔<br>Espada</button><button id="tz">⚡<br>Raio</button><button id="tj">▲<br>Pular</button></div>
 <p style="color:var(--mut);font-size:.9rem">Setas ou A e D para andar. Espaço ou seta para cima para pular (segure para pular mais alto). Shift ou X para correr. J ou Z para golpear com a espada e K para soltar bolas de raio (recarrega em 10 segundos). Pule em cima dos fantasmas (ou corte-os), bata nos blocos "?" por baixo para soltar elétrons e chegue à porta para responder. Bandeiras salvam seu ponto de retorno.</p>${OVDIV}`;
 const L=genLevel(st.i);
 G={x:40,y:288,w:22,h:32,vx:0,vy:0,g:false,f:1,k:{},n:0,hurt:0,atk:0,pa:0,paused:false,so:L.so,en:L.en,co:L.co,cps:L.cps,len:L.len,door:L.len-80,cp:40,fx:[],parts:[],rings:[],rays:[],rq:0,rt:0,ps:0};
 hud();bindPad({tl:"ArrowLeft",tr:"ArrowRight",tj:" ",tc:"Shift",ta:"j",tz:"k"});
-if(st.i===0&&!st.intro){G.paused=true;ovShow(`<p class="story">${esc(INTRO)}</p><h2>Como jogar</h2><p>Use as setas (ou A e D) para andar, Espaço (ou seta para cima) para pular e Shift (ou X) para correr. Golpeie com a espada usando J ou Z. Pule em cima dos fantasmas ou corte-os, bata nos blocos "?" por baixo para soltar elétrons e cuidado com os buracos e os tubos de ensaio. Cada fase é longa e termina numa porta com uma pergunta. Passe pelas bandeiras para salvar o ponto de retorno.</p><p>Cair ou esbarrar em um fantasma só faz você voltar à última bandeira. A nota depende apenas das suas respostas, e a mansão não avisa quais estão certas.</p><button onclick="begin()">Começar</button>`)}
+if(st.i===0&&!st.intro){G.paused=true;ovShow(`<p class="story">${esc(INTRO)}</p><h2>Como jogar</h2><p>Use as setas (ou A e D) para andar, Espaço (ou seta para cima) para pular e Shift (ou X) para correr. Golpeie com a espada usando J ou Z. Pule em cima dos fantasmas ou corte-os, bata nos blocos "?" por baixo para soltar elétrons e cuidado com ${ACC?"":"os buracos e "}os tubos de ensaio. Cada fase é longa e termina numa porta com uma pergunta. Passe pelas bandeiras para salvar o ponto de retorno.</p><p>Cair ou esbarrar em um fantasma só faz você voltar à última bandeira. A nota depende apenas das suas respostas, e a mansão não avisa quais estão certas.</p><button onclick="begin()">Começar</button>`)}
 last=0;acc=0;raf=requestAnimationFrame(loop)}
 function begin(){st.intro=1;$("ov").style.display="none";G.paused=false}
 function ask(){sfx("door");G.paused=true;G.k={};const x=Q[st.p[st.i]],ord=st.op[st.p[st.i]];st.sel=null;
@@ -360,11 +458,11 @@ p.fx=p.fx.filter(f=>--f.t>0);p.fx.forEach(f=>f.y-=1.5);
 if(p.parts){for(const q of p.parts){q.x+=q.vx;q.y+=q.vy;q.vy+=.18;q.t--;if(q.f&&q.y>316){q.y=316;if(q.b&&q.vy>1.5){q.vy*=-q.b;q.vx*=.6}else{q.vx=0;q.vy=0;if(!q.l){q.l=1;q.w=q.s;q.d=0;q.t=Math.max(q.t,110)}q.w=Math.min(q.w+.3,q.s*3+4);q.d=Math.min(q.d+.22+q.s*.03,q.s*4+8)}}}p.parts=p.parts.filter(q=>q.t>0);p.rings=p.rings.filter(r=>--r.t>0)}
 for(const c of p.co)if(!c.t&&hit(p,{x:c.x,y:c.y,w:12,h:12})){c.t=1;p.n++;sfx("coin")}
 for(const e of p.en){if(!e.alive)continue;e.x+=e.d;if(e.x<e.a||e.x>e.b)e.d*=-1;
- if(p.atk>0&&hit(swd(),{x:e.x,y:e.y,w:28,h:32})){e.alive=false;boom(p,e.x+14,e.y+16,1);continue}
- if(!p.hurt&&hit(p,{x:e.x,y:e.y,w:28,h:32})){if(p.vy>0&&p.y+p.h-p.vy<=e.y+12){e.alive=false;boom(p,e.x+14,e.y+16,1);p.vy=-8}else return die()}}
+ if(p.atk>0&&hit(swd(),{x:e.x,y:e.y,w:28,h:32})){e.alive=false;boom(p,e.x+14,e.y+16);continue}
+ if(!p.hurt&&hit(p,{x:e.x,y:e.y,w:28,h:32})){if(p.vy>0&&p.y+p.h-p.vy<=e.y+12){e.alive=false;boom(p,e.x+14,e.y+16);p.vy=-8}else if(!ACC)return die()}}
 const d=p.door;if(st.i<Q.length&&p.x+p.w>=d&&p.x<=d+40)ask()}
 const GPK={},GPE={};
-function padPoll(){const gp=(navigator.getGamepads?[...navigator.getGamepads()]:[]).find(x=>x&&x.connected);if(!gp||!G)return;
+function padPoll(){const gp=gpad();if(!gp||!G)return;
 const b=i=>!!(gp.buttons[i]&&gp.buttons[i].pressed),ax=gp.axes[0]||0;
 const ok=b(0)||b(9);if(ok&&!GPE.ok){if(G.dlg)dlgNext();else{const o=$("ov");if(o&&o.style.display==="block"){const bt=[...o.querySelectorAll("button")].find(x=>/begin\(|bossGo\(|bossWin\(/.test(x.getAttribute("onclick")||""));if(bt)bt.click()}}}GPE.ok=ok;
 const w={ArrowLeft:ax<-.4||b(14),ArrowRight:ax>.4||b(15),Shift:b(4)||b(5)||b(6)||b(7),[" "]:b(0)||b(12),j:b(1)||b(2),k:b(3)};
@@ -411,15 +509,15 @@ for(const f of p.cps){const x=f.x-cam;if(x<-20||x>VW+10)continue;const on=p.cp>=
  c.fillStyle="#b8ff1a";c.fillRect(x+30,290,5,5);c.fillStyle="#f1ecf8";c.font="bold 16px Arial";c.fillText(st.i+1,x+(st.i>8?10:15),282)}}
 for(const o of p.co){if(o.t)continue;const x=o.x-cam;if(x<-20||x>VW+10)continue;c.fillStyle="#b8ff1a";c.fillRect(x,o.y,12,12);c.fillStyle="#050308";c.fillRect(x+4,o.y+4,4,4)}
 for(const f of p.fx){c.fillStyle="#b8ff1a";c.font="bold 14px Arial";c.fillText("+1",f.x-cam,f.y)}
-for(const e of p.en){if(!e.alive)continue;const x=e.x-cam;if(x<-40||x>VW+10)continue;c.fillStyle="#d81e32";c.fillRect(x,e.y,28,24);[0,1,2].forEach(i=>{if(i!==1)c.fillRect(x+i*10,e.y+24,8,8)});c.fillStyle="#9c0f21";c.fillRect(x,e.y+16,28,8);[0,2].forEach(i=>c.fillRect(x+i*10,e.y+24,8,8));c.fillStyle="#ff6677";c.fillRect(x+2,e.y+2,8,3);c.fillStyle="#ffe14a";c.fillRect(x+5,e.y+5,7,7);c.fillRect(x+16,e.y+5,7,7);c.fillStyle="#050308";c.fillRect(x+8,e.y+7,3,4);c.fillRect(x+19,e.y+7,3,4)}
+for(const e of p.en){if(!e.alive)continue;const x=e.x-cam;if(x<-40||x>VW+10)continue;c.fillStyle="#f1ecf8";c.fillRect(x,e.y,28,24);[0,1,2].forEach(i=>{if(i!==1)c.fillRect(x+i*10,e.y+24,8,8)});c.fillStyle="#050308";c.fillRect(x+6,e.y+6,5,6);c.fillRect(x+17,e.y+6,5,6)}
 for(const q of p.parts){c.globalAlpha=Math.min(1,q.t/20);if(q.l){const px=q.x-cam,w=q.w,h=Math.max(2,q.s*.5);c.fillStyle=q.c;c.fillRect(px-(w-q.s)/2,q.y+q.s-h,w,h);c.fillRect(px+q.s*.3,q.y+q.s,Math.max(2,q.s*.4),q.d);c.fillRect(px+q.s*.3-1,q.y+q.s+q.d-1,Math.max(2,q.s*.4)+2,3)}else{if(q.o){c.fillStyle="#2a0a66";c.fillRect(q.x-cam-1,q.y-1,q.s+2,q.s+2)}c.fillStyle=q.c;c.fillRect(q.x-cam,q.y,q.s,q.s)}}c.globalAlpha=1;
-for(const r of p.rings){const k=1-r.t/18;const RC=r.rd?"255,40,60":"255,255,255";if(r.t>12){c.fillStyle="rgba("+RC+",.6)";c.beginPath();c.arc(r.x-cam,r.y,10+k*10,0,7);c.fill()}c.strokeStyle="rgba("+RC+","+(1-k)+")";c.lineWidth=3;c.beginPath();c.arc(r.x-cam,r.y,6+k*30,0,7);c.stroke()}
+for(const r of p.rings){const k=1-r.t/18;if(r.t>12){c.fillStyle="rgba(255,255,255,.6)";c.beginPath();c.arc(r.x-cam,r.y,10+k*10,0,7);c.fill()}c.strokeStyle="rgba(255,255,255,"+(1-k)+")";c.lineWidth=3;c.beginPath();c.arc(r.x-cam,r.y,6+k*30,0,7);c.stroke()}
 drawRays(c,p,cam);drawPlayer(c,p.x-cam,p.y,p.f,p.atk,p.hurt>0&&(p.hurt>>2)%2);
 c.restore();
 c.fillStyle="#b8ff1a";c.font="bold 14px Arial";c.fillText("Elétrons: "+p.n,12,24);c.fillText(Math.min(100,Math.round(p.x/(p.len-80)*100))+"%",GW-50,24);rayHud(c)}
 
 /* PORTAO DO CASTELO + NPC */
-const TL=["Oi! Eu sou a Enfermeira Volta. Antes de você entrar na mansão do Dr. Eletrônio, vou te ensinar tudo. Este tutorial é rápido e você pode pular quando quiser.","Para andar, use as setas ou A e D. No celular, use os botões Esquerda e Direita. Em um controle, use o direcional ou o analógico esquerdo.","Para pular, aperte Espaço ou seta para cima (botão A no controle, Pular no celular). Segure para pular mais alto. Para correr, use Shift ou X.","Para golpear com a espada, use J ou Z. Para soltar bolas de raio, use K: elas recarregam a cada 10 segundos.","Nas fases há fantasmas. Pule em cima deles ou corte-os com a espada. Se esbarrar em um, você só volta à última bandeira, sem punição.","Bata nos blocos com ? por baixo para soltar elétrons. Cuidado com os buracos e os tubos de ensaio. As bandeiras salvam seu ponto de retorno.","No fim de cada fase há uma porta com uma pergunta. A mansão não avisa se você acertou: a nota depende só das suas respostas.","No final você enfrenta o Dr. Eletrônio no salão do trono. Você tem 3 corações e pode tentar quantas vezes precisar. Pronto! Entre pela porta à direita para começar."];
+const TL=["Oi! Eu sou a Enfermeira Volta. Antes de você entrar na mansão do Dr. Eletrônio, vou te ensinar tudo. Este tutorial é rápido e você pode pular quando quiser.","Para andar, use as setas ou A e D. No celular, use os botões Esquerda e Direita. Em um controle, use o direcional ou o analógico esquerdo.","Para pular, aperte Espaço ou seta para cima (botão A no controle, Pular no celular). Segure para pular mais alto. Para correr, use Shift ou X.","Para golpear com a espada, use J ou Z. Para soltar bolas de raio, use K: elas recarregam a cada 10 segundos.","Nas fases há fantasmas. Pule em cima deles ou corte-os com a espada. Se esbarrar em um, você só volta à última bandeira, sem punição.","Bata nos blocos com ? por baixo para soltar elétrons. Cuidado com os obstáculos do caminho. As bandeiras salvam seu ponto de retorno.","No fim de cada fase há uma porta com uma pergunta. A mansão não avisa se você acertou: a nota depende só das suas respostas.","No final você enfrenta o Dr. Eletrônio no salão do trono. Você tem 3 corações e pode tentar quantas vezes precisar. Pronto! Entre pela porta à direita para começar."];
 let NL=["Você conseguiu! Ninguém tinha passado pelas dez portas da mansão. Eu sou a Enfermeira Volta, a ajudante que o Dr. Eletrônio expulsou do laboratório.","Ele roubou os elétrons da cidade e os prendeu na bobina de Tesla que carrega na mão. Enquanto ele a segurar, a cidade fica no escuro.","Ele espera no salão do trono, dentro do castelo. Cuidado: ele pula, desvia dos seus golpes e contra-ataca. Quanto mais ferido, mais furioso: ganha investidas, saltos esmagadores e tempestades de raios. Cada golpe tira só meio coração.","No salão há caixas, barris e plataformas: esconda-se atrás deles ou embaixo das plataformas para se proteger dos raios. Mas as caixas quebram depois de alguns golpes, então tenha paciência.","Leve esta espada, ela guarda a energia que sobrou da cidade. Golpeie com J ou Z e, com a tecla K (ou o botão Raio), solte bolas de raio. Ela precisa de 10 segundos para recarregar. Boa sorte!"];
 const NL0=NL;
 function tutEnd(){st.tutDone=1;startGame()}
@@ -431,7 +529,7 @@ function dlgNext(){const d=G&&G.dlg;if(!d)return;const full=NL[d.i].length;if(d.
 function startGate(t){
 stopGame();music("gate");
 app.innerHTML=`<h1>O castelo do Dr. Eletrônio</h1>${CVS}<button id="dl" style="display:none;margin-top:12px" onclick="dlgNext()">Continuar</button><button class="sec" id="tskip" style="display:none;margin-top:12px" onclick="tutEnd()">Pular tutorial</button>
-<div class="pad"><button class="sec" id="tl">Esquerda</button><button class="sec" id="tr">Direita</button><button class="sec" id="tc">Correr</button><button class="sec" id="ta">Espada</button><button id="tj">Pular</button></div>
+<div class="pad"><button id="tl" aria-label="Esquerda">◀</button><button id="tr" aria-label="Direita">▶</button><button id="tc">Correr</button><button id="ta">⚔<br>Espada</button><button id="tj">▲<br>Pular</button></div>
 <p style="color:var(--mut);font-size:.9rem">Converse com a Enfermeira Volta e depois entre pela porta do castelo, à direita. Suas respostas já foram guardadas.</p>${OVDIV}`;
 G={gate:1,x:40,y:288,w:22,h:32,vx:0,vy:0,g:false,f:1,k:{},n:0,hurt:0,atk:0,pa:0,paused:false,so:[{x:0,y:320,w:GW,h:80}],en:[],co:[],cps:[],len:500,door:690,cp:40,fx:[],talked:0};G.tut=t?1:0;NL=t?TL:NL0;if(t){$("tskip").style.display="block";document.querySelector("h1").textContent="Tutorial com a Enfermeira Volta";document.querySelector("p").textContent="Siga as dicas da Enfermeira e depois entre pela porta à direita, ou toque em Pular tutorial.";G.talked=1;talk(0)}
 bindPad({tl:"ArrowLeft",tr:"ArrowRight",tj:" ",tc:"Shift",ta:"j"});$("cv").onclick=dlgNext;
@@ -462,9 +560,9 @@ c.fillStyle="#2a0a66";for(let x=60;x<540;x+=90){c.fillRect(x,296,4,24);c.fillRec
  c.imageSmoothingEnabled=false;
  const sp=p.dlg&&p.dlg.n<NL[p.dlg.i].length;
  if(sp){const w=Math.abs(Math.sin(T/95)),hop=Math.round(w*3),sy=1+w*.05,sx=1-w*.03,tilt=Math.sin(T/190)*.05;
-  c.save();c.translate(x+NP.W/2,320);c.rotate(tilt);c.scale(sx,sy);c.drawImage(NI,-NP.W/2,-NP.H-hop);c.restore();
+  c.save();c.translate(x+NP.W/2,320);c.rotate(tilt);c.scale(sx,sy);c.drawImage(nurseImg(T,1),-12,-50-hop);c.restore();
   c.fillStyle="#b8ff1a";for(let k=0;k<2;k++){const a=(T/140+k*3.1)%6.28;c.fillRect(x+NP.W+3+k*5,320-NP.H*.7-k*8+Math.sin(a)*2,2,2)}}
- else c.drawImage(NI,x,320-NP.H+(Math.sin(T/500)>0?0:1));
+ else c.drawImage(nurseImg(T,0),x-2,320-50);
  c.fillStyle="#f1ecf8";c.font="bold 12px Arial";c.fillText("Enf. Volta",x-14,320-NP.H-8);
  if(!p.talked){c.fillStyle="#b8ff1a";c.font="bold 22px Arial";c.fillText("!",x+NP.W/2-4,320-NP.H-18+bob)}}
 if(p.dlg){const d=p.dlg,txt=NL[d.i],n=Math.min(txt.length,Math.floor((T-d.t0)/28));
@@ -484,12 +582,22 @@ drawPlayer(c,p.x,p.y,p.f,p.atk,0);
 c.restore();
 c.fillStyle="#b8ff1a";c.font="bold 14px Arial";c.fillText("Elétrons: "+p.n,12,24)}
 
+
+/* enfermeira: busto maior, com balanco */
+const NJ=mkc(24,50);
+function nurseImg(T,sp){const c=NJ.getContext("2d");c.clearRect(0,0,24,50);c.imageSmoothingEnabled=false;
+ const f=sp?T/80:T/340,a=sp?1.5:.8,l=Math.sin(f)*a,r=Math.sin(f-.9)*a;
+ c.drawImage(NI,0,25,20,20,2,30,20,20);
+ c.drawImage(NI,0,0,20,17,2,3,20,17);
+ c.drawImage(NI,0,17,10,8,0,20,12,10.8+l);
+ c.drawImage(NI,10,17,10,8,12,20,12,10.8+r);
+ return NJ}
 /* RAIO DA ESPADA (bolas de raio, recarga de 10 s) */
 function fireRay(p){const n=performance.now();if(n<RAYNEXT)return;RAYNEXT=n+10000;p.rq=3;p.rt=0;sfx("zap")}
 function rayStep(p){
  if(p.rq>0&&--p.rt<=0){p.rays.push({x:p.x+11+p.f*22,y:p.y+14,vx:p.f*7.5,t:0});p.rq--;p.rt=7;sfx("orb")}
  for(const r of p.rays){r.x+=r.vx;r.t++;const bx={x:r.x-9,y:r.y-9,w:18,h:18};
-  if(p.en)for(const e of p.en)if(e.alive&&hit(bx,{x:e.x,y:e.y,w:28,h:32})){e.alive=false;boom(p,e.x+14,e.y+16,1);r.dead=1}
+  if(p.en)for(const e of p.en)if(e.alive&&hit(bx,{x:e.x,y:e.y,w:28,h:32})){e.alive=false;boom(p,e.x+14,e.y+16);r.dead=1}
   if(p.boss){const b=p.b;
    if(b.hp>0&&b.s!=="throne"&&b.s!=="rise"&&b.s!=="roar"&&b.dg<=0&&b.inv<=0&&hit(bx,bodyOf(b))){
     b.hp-=RAYDMG;b.flash=10;b.inv=6;r.dead=1;sfx("hit");
@@ -505,7 +613,7 @@ function drawRays(c,p,cam){for(const r of p.rays){const x=r.x-cam;
  for(let i=0;i<3;i++){const a=Math.random()*6.283;bolt(c,x,r.y,x+Math.cos(a)*18,r.y+Math.sin(a)*18,1.5,"#bff6ff")}}}
 function rayHud(c){const t=Math.max(0,RAYNEXT-performance.now()),r=t<=0;c.font="bold 13px Arial";c.fillStyle=r?"#7fe9ff":"#9d8fb5";c.fillText(r?"Raio [K]: PRONTO":"Raio: "+Math.ceil(t/1000)+"s",GW/2-52,22);c.fillStyle="#2a0a66";c.fillRect(GW/2-52,28,104,6);c.fillStyle=r?"#7fe9ff":"#8a2be2";c.fillRect(GW/2-52,28,104*(1-t/10000),6)}
 function drawParts(c,p,cam){for(const q of p.parts){c.globalAlpha=Math.min(1,q.t/20);if(q.l){const px=q.x-cam,w=q.w,h=Math.max(2,q.s*.5);c.fillStyle=q.c;c.fillRect(px-(w-q.s)/2,q.y+q.s-h,w,h);c.fillRect(px+q.s*.3,q.y+q.s,Math.max(2,q.s*.4),q.d);c.fillRect(px+q.s*.3-1,q.y+q.s+q.d-1,Math.max(2,q.s*.4)+2,3)}else{if(q.o){c.fillStyle="#2a0a66";c.fillRect(q.x-cam-1,q.y-1,q.s+2,q.s+2)}c.fillStyle=q.c;c.fillRect(q.x-cam,q.y,q.s,q.s)}}c.globalAlpha=1;
- for(const r of p.rings){const k=1-r.t/18;const RC=r.rd?"255,40,60":"255,255,255";if(r.t>12){c.fillStyle="rgba("+RC+",.6)";c.beginPath();c.arc(r.x-cam,r.y,10+k*10,0,7);c.fill()}c.strokeStyle="rgba("+RC+","+(1-k)+")";c.lineWidth=3;c.beginPath();c.arc(r.x-cam,r.y,6+k*30,0,7);c.stroke()}}
+ for(const r of p.rings){const k=1-r.t/18;if(r.t>12){c.fillStyle="rgba(255,255,255,.6)";c.beginPath();c.arc(r.x-cam,r.y,10+k*10,0,7);c.fill()}c.strokeStyle="rgba(255,255,255,"+(1-k)+")";c.lineWidth=3;c.beginPath();c.arc(r.x-cam,r.y,6+k*30,0,7);c.stroke()}}
 /* ABRIGOS no salao do trono */
 function coverHit(p,c){c.hf=8;c.hp--;if(c.hp<=0){c.rt=900;boom(p,c.x+c.w/2,c.y+c.h/2)}else sfx("hit")}
 function lowZone(b,p){const z=b.f>0?{x:b.x+10,y:288,w:GW,h:32}:{x:0,y:288,w:b.x-10,h:32};let cv=null;
@@ -529,7 +637,7 @@ const phOf=b=>b.hp>BHP*2/3?1:b.hp>BHP/3?2:3;
 function startBoss(again){
 stopGame();music("boss");
 app.innerHTML=`<h1>Salão do trono</h1>${CVS}
-<div class="pad"><button class="sec" id="tl">Esquerda</button><button class="sec" id="tr">Direita</button><button class="sec" id="tj">Pular</button><button class="sec" id="tz">Raio</button><button id="ta">Espada</button></div>
+<div class="pad"><button id="tl" aria-label="Esquerda">◀</button><button id="tr" aria-label="Direita">▶</button><button id="tj">▲<br>Pular</button><button id="tz">⚡<br>Raio</button><button id="ta">⚔<br>Espada</button></div>
 <p style="color:var(--mut);font-size:.9rem">Setas ou A e D para andar, Espaço para pular, J ou Z para golpear com a espada. Faixa vermelha: pule. Linhas verticais: saia do lugar. Orbes de energia: pule os baixos, fique no chão nos altos, ou corte-os. Esconda-se atrás de caixas e barris ou embaixo das plataformas. K solta bolas de raio. Quando ele ficar cansado depois de uma investida ou salto, aproveite para atacar.</p>${OVDIV}`;
 const so=[{x:0,y:320,w:GW,h:80},{x:110,y:240,w:110,h:14},{x:590,y:240,w:90,h:14},{x:330,y:196,w:110,h:14}];
 const cv=[["barrel",70,36,44],["crate",245,40,48],["crate",470,40,48],["barrel",545,36,44]].map(a=>({k:a[0],x:a[1],w:a[2],h:a[3],y:320-a[3],hp:3,rt:0,hf:0}));
@@ -541,7 +649,7 @@ if(again)G.paused=false;else ovShow(`<p class="story">As portas do castelo se fe
 last=0;acc=0;raf=requestAnimationFrame(loop)}
 function bossGo(){$("ov").style.display="none";G.paused=false}
 function bossWin(){st.won=1;ls("st_"+st.c,{n:st.n,c:st.c,i:st.i,a:st.a,p:st.p,op:st.op,intro:1,won:1});q()}
-function hurtB(){sfx("hurt");const p=G,b=p.b;p.hp--;p.inv=30;p.vy=-6;p.x=Math.max(0,Math.min(GW-p.w,p.x+(p.x<b.x?-30:30)));
+function hurtB(){if(ACC)return;sfx("hurt");const p=G,b=p.b;p.hp--;p.inv=30;p.vy=-6;p.x=Math.max(0,Math.min(GW-p.w,p.x+(p.x<b.x?-30:30)));
 if(p.hp<=0){sfx("lose");p.paused=true;p.k={};st.bf=(st.bf||0)+1;ovShow(`<h2>Você foi derrotado</h2><p>Os ataques do Dr. Eletrônio foram mais rápidos. Suas respostas já estão guardadas.</p><button onclick="startBoss(1)">Tentar de novo</button>${st.bf>=3?'<button class="sec" style="margin-top:8px" onclick="bossWin()">Enviar a prova sem derrotar o chefão</button>':""}`)}}
 /* animacao procedural do chefe: andar, golpear, desviar */
 function bossAnim(b){
@@ -606,8 +714,8 @@ p.vy=Math.min(p.vy+.6,14);
 const SO=p.so.concat(p.covers.filter(c=>c.hp>0));
 p.x=Math.max(0,Math.min(GW-p.w,p.x+p.vx));
 if(p.vx)for(const s of SO)if(hit(p,s))p.x=p.vx>0?s.x-p.w:s.x+s.w;
-p.y+=p.vy;p.g=false;
-for(const s of SO)if(hit(p,s)){if(p.vy>0){if(p.vy>5)sfx("land");p.y=s.y-p.h;p.g=true}else p.y=s.y+s.h;p.vy=0}
+const oy=p.y;p.y+=p.vy;p.g=false;
+for(const s of SO)if(hit(p,s)){if(p.vy>=0&&oy+p.h<=s.y+2){if(p.vy>5)sfx("land");p.y=s.y-p.h;p.g=true;p.vy=0}else if(p.vy<0&&oy>=s.y+s.h-2){p.y=s.y+s.h;p.vy=0}else{p.x=p.x+p.w/2<s.x+s.w/2?s.x-p.w:s.x+s.w;p.x=Math.max(0,Math.min(GW-p.w,p.x))}}
 const seated=b.s==="throne"||b.s==="rise";
 if(p.g&&p.vx){p.sc=(p.sc||0)+Math.abs(p.vx);if(p.sc>46){p.sc=0;sfx("step")}}
 const a=k.j||k.z;if(a&&!p.pa&&p.atk<=0&&alive&&!seated){p.atk=16;p.hitDone=false;sfx("swing")}p.pa=a;
@@ -725,7 +833,7 @@ function retry(c){send(ls("done_"+c))}
 function finish(d){music("");sfx("win");
 app.innerHTML=`<h1>Você escapou da mansão</h1><div class="card"><p>${esc(d.n)}, prova finalizada. A nota oficial será divulgada pelo professor.</p>
 ${d.sent?'<p class="ok"><b>Prova enviada ao professor.</b></p>':`<p class="err"><b>Prova ainda não enviada.</b> ${esc(d.err||"")}</p><button onclick="retry('${d.c}')">Tentar enviar de novo</button><p>Se não conseguir, mostre este código ao professor:</p><div class="code">${d.code}</div>`}</div>
-<button class="sec" onclick="home()">Sair</button>`}
+<button class="sec" onclick="menu()">Sair</button>`}
 
 /* PROFESSOR */
 let PIN="",DATA=[],W=[];
@@ -740,7 +848,7 @@ const T=W.reduce((a,b)=>a+b,0),loc=ls("res")||{},sc=a=>a.reduce((s,v,i)=>s+(v===
 const names=new Set(DATA.map(r=>norm(r.nome)));
 const rows=DATA.map(r=>{const a=r.respostas?r.respostas.split("").map(Number):null;return `<tr><td>${esc(r.nome)}</td><td class="code" style="font-size:.9rem">${esc(r.codigo)}</td><td>${a?"Enviou":"Pendente"}</td><td>${a?ok(a)+"/"+Q.length:"-"}</td><td><b>${a?fmt(sc(a)):"-"}</b></td><td>${a?`<button class="sec" style="margin:0 6px 0 0;padding:6px 10px" onclick="liberar('${esc(r.codigo)}')">Liberar</button>`:""}<button class="sec" style="margin:0 6px 0 0;padding:6px 10px" onclick="excluir('${esc(r.codigo)}')">Excluir</button></td></tr>`}).join("")
 +Object.entries(loc).filter(([k])=>!names.has(k)).map(([k,r])=>`<tr><td>${esc(r.n)}</td><td>-</td><td>Importado</td><td>${ok(r.a)}/${Q.length}</td><td><b>${fmt(sc(r.a))}</b></td><td>-</td></tr>`).join("");
-app.innerHTML=`<h1>Painel do professor</h1><button class="sec" onclick="home()">Sair</button><button class="sec" onclick="refresh()">Atualizar dados</button><div class="err">${esc(msg)}</div>
+app.innerHTML=`<h1>Painel do professor</h1><button class="sec" onclick="menu()">Sair</button><button class="sec" onclick="refresh()">Atualizar dados</button><div class="err">${esc(msg)}</div>
 <div class="card"><h2>PIN do professor</h2><input id="np" placeholder="Novo PIN (mínimo 4 caracteres)"><button onclick="setPin()">Alterar PIN</button></div>
 <div class="card"><h2>1. Contas dos alunos</h2><p style="color:var(--mut)">Um nome por linha. O código de cada aluno é gerado e salvo no banco.</p>
 <textarea id="lst">${esc(DATA.map(r=>r.nome).join("\n"))}</textarea><button onclick="saveAl()">Gerar códigos e salvar</button></div>
@@ -758,7 +866,7 @@ async function setPin(){const p=$("np").value.trim();if(p.length<4)return alert(
 function imp(){const res=ls("res")||{};let bad=0;
 $("imp").value.split("\n").map(s=>s.trim()).filter(Boolean).forEach(l=>{try{const p=decodeURIComponent(escape(atob(l))).split("|"),ck=p.pop(),b=p.join("|");if(hash(b)!==ck)throw 0;const k=b.lastIndexOf("|"),a=b.slice(k+1).split("").map(Number);res[norm(b.slice(0,k))]={n:b.slice(0,k),a}}catch(e){bad++}});
 ls("res",res);panel(bad?bad+" código(s) inválido(s).":"")}
-home();
+menu();
 </script>
 </body>
 </html>
