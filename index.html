@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A Mansão do Dr. Eletrônio</title>
 <meta name="description" content="Prova bimestral de Química: eletronegatividade, 1º ano do ensino médio.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Mansão do Dr. Eletrônio">
+<meta property="og:description" content="Prova bimestral de Química: eletronegatividade, 1º ano do ensino médio.">
+<meta property="og:image" content="https://max-1984w.github.io/jogo-educacional-de-quimica/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#050308;--card:#0e0916;--tx:#f1ecf8;--mut:#9d8fb5;--ac:#b8ff1a;--ac2:#8a2be2;--bad:#ff5470;--ln:#4b2a7a}
 *{box-sizing:border-box;border-radius:0!important}
@@ -173,15 +183,38 @@ app.innerHTML=`<h1>A Mansão do Dr. Eletrônio</h1><p style="color:var(--mut)">P
 <div class="err">${msg}</div><button onclick="login()">Começar</button></div>
 <p><button class="sec" onclick="menu()">Voltar ao menu</button><button class="sec" onclick="tLogin()">Área do professor</button></p>`}
 
-const SB="https://jzalzkcbsmvqjrycjdrx.supabase.co",KEY="sb_publishable_bmOzl_lwm0tAWEMf3barnQ_C-jEVBVB";
+const SB="https://pzltdtylxrytlfvyodtr.supabase.co",KEY="sb_publishable_3w4svGsYTQ6zZKaxmnrszw_svLGcx3-";
 async function rpc(fn,a){const r=await fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})});const t=await r.text();if(!r.ok)throw new Error(t||r.status);return t?JSON.parse(t):null}
+const SCENES=[
+"Uma porta coberta de teias exibe uma inscrição brilhante: a fechadura só abre para quem souber a resposta.",
+"A porta range e revela uma cripta de frascos borbulhantes e luz verde. Uma risada ecoa: “Só passa quem conhece os elétrons!”",
+"Na parede, um líquido verde-ácido escorre por uma tabela periódica rasgada. As letras piscam como se alguém as observasse.",
+"Quatro caldeirões fumegantes cercam a mesa do ritual. Uma voz sussurra: “Responda certo, ou fique aqui.”",
+"No corredor sombrio, uma névoa roxa sobe do chão. Uma voz grita do fundo: “Quem fica com o elétron?”",
+"Você chega ao porão do gerador, cheio de teias. Faíscas verdes saltam entre dois fios e iluminam a porta.",
+"Sobre a bancada, entre morcegos adormecidos, o cientista deixou frascos com rótulos riscados e uma pergunta presa na tampa.",
+"Atrás de um vidro rachado, tubos de gás brilham como fantasmas. O Dr. Eletrônio provoca: “Esses espectros não valem nada na minha tabela!”",
+"A mansão começa a inundar de uma água escura e a única saída é uma válvula trancada com uma pergunta.",
+"A última porta! O Dr. Eletrônio surge das sombras, furioso: “Responda e eu devolvo os elétrons da cidade… ou fique aqui para sempre!”"];
+
 async function login(){
 const n=$("nm").value,c=$("cd").value.trim().toUpperCase();
 if(!n.trim()||hash(norm(n))!==c)return home("Nome ou código inválido. Confira com seu professor.");
-const done=ls("done_"+c);if(done){try{if(done.sent&&!await rpc("ja_enviou",{p_codigo:c})){ls("done_"+c,null);ls("st_"+c,null)}else return finish(done)}catch(e){return finish(done)}}
-try{if(!await rpc("existe",{p_codigo:c}))return home("Este código não está cadastrado. Fale com o professor.");
-if(await rpc("ja_enviou",{p_codigo:c}))return home("A prova deste aluno já foi enviada.")}catch(e){}
-st=ls("st_"+c)||{n:n.trim(),c,i:0,a:Q.map(()=>null),p:perm(c),op:ops(c)};if(!st.p)st.p=Q.map((_,i)=>i);if(!st.op)st.op=ops(c);q()}
+const done=ls("done_"+c);
+if(done){try{if(done.sent&&!await rpc("ja_enviou",{p_codigo:c})){ls("done_"+c,null);ls("st_"+c,null);ls("qs_"+c,null)}else return finish(done)}catch(e){return finish(done)}}
+let qs=ls("qs_"+c);const had=!!qs;
+try{
+ if(!await rpc("existe",{p_codigo:c}))return home("Este código não está cadastrado. Fale com o professor.");
+ if(await rpc("ja_enviou",{p_codigo:c}))return home("A prova deste aluno já foi enviada.");
+ if(!qs){qs=await rpc("prova",{p_codigo:c});
+  if(!qs||qs.length<10)return home("O banco precisa ter pelo menos 10 questões ativas. Avise o professor.");
+  ls("qs_"+c,qs)}
+}catch(e){if(!qs)return home("Sem conexão com o servidor. Verifique a internet e tente de novo.")}
+Q.splice(0,Q.length,...qs.map((x,k)=>({s:SCENES[k],t:x.t,o:x.o,id:x.id})));
+st=had?ls("st_"+c):null;
+if(!st)st={n:n.trim(),c,i:0,a:Q.map(()=>null),p:Q.map((_,k)=>k),op:Q.map(x=>shuf(4,rng(c+"OP"+x.id)))};
+q()}
+
 function rng(seed){let h=0;for(const ch of seed)h=(h*31+ch.charCodeAt(0))>>>0;return()=>{h=(h+0x6D2B79F5)>>>0;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 function shuf(n,r){const m=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[m[i],m[j]]=[m[j],m[i]]}return m}
 function perm(c){return shuf(Q.length,rng(c+"PROVA"))}
@@ -826,13 +859,22 @@ buildBG();buildHall();buildBricks();
 function pick(j){sfx("click");st.sel=st.op[st.p[st.i]][j];document.querySelectorAll(".opt").forEach((b,k)=>b.classList.toggle("on",k===j));$("go").disabled=false}
 function next(){sfx("confirm");st.a[st.p[st.i]]=st.sel;st.i++;ls("st_"+st.c,{n:st.n,c:st.c,i:st.i,a:st.a,p:st.p,op:st.op,intro:1});$("ov").style.display="none";q()}
 function mk(s){const p=s.n+"|"+s.a.join("");return btoa(unescape(encodeURIComponent(p+"|"+hash(p))))}
-async function send(d){app.innerHTML='<div class="card"><p>Enviando sua prova…</p></div>';
-try{d.sent=!!await rpc("enviar",{p_codigo:d.c,p_respostas:d.a.join("")});d.err=d.sent?"":"O servidor recusou o envio (prova já enviada ou código não cadastrado)."}catch(e){d.err="Sem conexão com o servidor."}
+async function send(d){
+app.innerHTML='<div class="card"><p>Enviando sua prova…</p></div>';
+d.qids=d.qids||(ls("qs_"+d.c)||[]).map(x=>x.id);
+try{
+ let r=await rpc("enviar",{p_codigo:d.c,p_qids:d.qids,p_respostas:d.a.join("")});
+ if(r==null)r=await rpc("meu_resultado",{p_codigo:d.c});
+ if(r){d.sent=true;d.res=r;d.err=""}else d.err="O servidor recusou o envio. Fale com o professor."
+}catch(e){d.err="Sem conexão com o servidor."}
 ls("done_"+d.c,d);finish(d)}
+
 function retry(c){send(ls("done_"+c))}
 function finish(d){music("");sfx("win");
-app.innerHTML=`<h1>Você escapou da mansão</h1><div class="card"><p>${esc(d.n)}, prova finalizada. A nota oficial será divulgada pelo professor.</p>
-${d.sent?'<p class="ok"><b>Prova enviada ao professor.</b></p>':`<p class="err"><b>Prova ainda não enviada.</b> ${esc(d.err||"")}</p><button onclick="retry('${d.c}')">Tentar enviar de novo</button><p>Se não conseguir, mostre este código ao professor:</p><div class="code">${d.code}</div>`}</div>
+const qs=ls("qs_"+d.c)||[],r=d.res||"",n=[...r].filter(x=>x==="1").length;
+app.innerHTML=`<h1>Você escapou da mansão</h1><div class="card"><p>${esc(d.n)}, prova finalizada.${d.sent?` Você acertou <b class="ok">${n}</b> de ${r.length} portas.`:""} A nota oficial será divulgada pelo professor.</p>
+${d.sent?'<p class="ok"><b>Prova enviada ao professor.</b></p>':`<p class="err"><b>Prova ainda não enviada.</b> ${esc(d.err||"")}</p><button onclick="retry('${d.c}')">Tentar enviar de novo</button>`}</div>
+${d.sent?`<div class="card"><h2>Seu desempenho</h2>${[...r].map((x,i)=>`<p><b class="${x==="1"?"ok":"err"}">Porta ${i+1}: ${x==="1"?"certa":"errada"}</b><br><span style="color:var(--mut)">${esc((qs[i]&&qs[i].t)||"")}</span></p>`).join("")}</div>`:""}
 <button class="sec" onclick="menu()">Sair</button>`}
 
 /* PROFESSOR */
@@ -840,32 +882,55 @@ let PIN="",DATA=[],W=[];
 const fmt=n=>String(n).replace(".",",");
 function dist(t){const u=t*2,b=Math.floor(u/Q.length),r=u%Q.length;return Q.map((_,i)=>(b+(i<r?1:0))/2)}
 function tLogin(msg=""){app.innerHTML=`<h1>Área do professor</h1><div class="card"><input id="pin" type="password" placeholder="PIN do professor"><div class="err">${msg}</div><button onclick="tCheck()">Entrar</button><button class="sec" onclick="home()">Voltar</button></div>`}
-async function load(){const w=await rpc("prof_pesos",{p_pin:PIN});if(w.length!==Q.length)throw new Error("tabela de pesos vazia: rode o script SQL");W=w.map(x=>Number(x.peso));DATA=await rpc("prof_resultados",{p_pin:PIN})||[]}
 async function tCheck(){const p=$("pin").value;try{if(!await rpc("pin_ok",{p}))return tLogin("PIN incorreto.");PIN=p;await load();panel()}catch(e){tLogin("Não foi possível conectar ao banco: "+esc(e.message))}}
 async function refresh(){try{await load();panel()}catch(e){panel("Erro: "+e.message)}}
+async function liberar(c){if(!confirm("Apagar a prova enviada deste aluno e permitir que ele refaça?"))return;try{DET=null;await rpc("prof_liberar",{p_pin:PIN,p_codigo:c});await load();panel("Prova liberada. O aluno já pode entrar de novo.")}catch(e){panel("Erro: "+e.message)}}
+async function excluir(c){if(!confirm("Excluir este aluno e a prova dele? Não dá para desfazer."))return;try{DET=null;await rpc("prof_excluir_aluno",{p_pin:PIN,p_codigo:c});await load();panel("Aluno excluído.")}catch(e){panel("Erro: "+e.message)}}
+async function saveAl(){const l=$("lst").value.split("\n").map(s=>s.trim()).filter(Boolean);try{await Promise.all(l.map(n=>rpc("prof_salvar_aluno",{p_pin:PIN,p_codigo:hash(norm(n)),p_nome:n})));await load();panel("Alunos salvos.")}catch(e){panel("Erro: "+e.message)}}
+async function setW(i,v){v=Math.round(parseFloat(v||0)*2)/2;try{await rpc("prof_salvar_peso",{p_pin:PIN,p_questao:i+1,p_peso:v});W[i]=v;panel()}catch(e){panel("Erro: "+e.message)}}
+async function setTot(v){const d=dist(parseFloat(v));try{await Promise.all(d.map((p,i)=>rpc("prof_salvar_peso",{p_pin:PIN,p_questao:i+1,p_peso:p})));W=d;panel()}catch(e){panel("Erro: "+e.message)}}
+async function setPin(){const p=$("np").value.trim();if(p.length<4)return alert("Use pelo menos 4 caracteres.");try{await rpc("prof_trocar_pin",{p_pin:PIN,p_novo:p});PIN=p;alert("PIN alterado.")}catch(e){alert("Não foi possível trocar o PIN. Rode o SQL extra no Supabase.")}}
+let BANK=[];
+async function load(){
+const w=await rpc("prof_pesos",{p_pin:PIN});
+if(w.length!==10)throw new Error("tabela de pesos vazia: rode o script SQL");
+W=w.map(x=>Number(x.peso));
+DATA=await rpc("prof_resultados",{p_pin:PIN})||[];
+BANK=await rpc("prof_questoes",{p_pin:PIN})||[]}
+
 function panel(msg=""){
-const T=W.reduce((a,b)=>a+b,0),loc=ls("res")||{},sc=a=>a.reduce((s,v,i)=>s+(v===Q[i].a?W[i]:0),0),ok=a=>a.filter((v,i)=>v===Q[i].a).length;
-const names=new Set(DATA.map(r=>norm(r.nome)));
-const rows=DATA.map(r=>{const a=r.respostas?r.respostas.split("").map(Number):null;return `<tr><td>${esc(r.nome)}</td><td class="code" style="font-size:.9rem">${esc(r.codigo)}</td><td>${a?"Enviou":"Pendente"}</td><td>${a?ok(a)+"/"+Q.length:"-"}</td><td><b>${a?fmt(sc(a)):"-"}</b></td><td>${a?`<button class="sec" style="margin:0 6px 0 0;padding:6px 10px" onclick="liberar('${esc(r.codigo)}')">Liberar</button>`:""}<button class="sec" style="margin:0 6px 0 0;padding:6px 10px" onclick="excluir('${esc(r.codigo)}')">Excluir</button></td></tr>`}).join("")
-+Object.entries(loc).filter(([k])=>!names.has(k)).map(([k,r])=>`<tr><td>${esc(r.n)}</td><td>-</td><td>Importado</td><td>${ok(r.a)}/${Q.length}</td><td><b>${fmt(sc(r.a))}</b></td><td>-</td></tr>`).join("");
-app.innerHTML=`<h1>Painel do professor</h1><button class="sec" onclick="menu()">Sair</button><button class="sec" onclick="refresh()">Atualizar dados</button><div class="err">${esc(msg)}</div>
+const T=W.reduce((a,b)=>a+b,0),sc=a=>[...a].reduce((s,v,i)=>s+(v==="1"?W[i]:0),0),ok=a=>[...a].filter(v=>v==="1").length;
+const bt='style="margin:0 6px 0 0;padding:6px 10px"';
+const rows=DATA.map(r=>{const a=r.acertos;return `<tr><td>${esc(r.nome)}</td><td class="code" style="font-size:.9rem">${esc(r.codigo)}</td><td>${a?"Enviou":"Pendente"}</td><td>${a?ok(a)+"/"+a.length:"-"}</td><td><b>${a?fmt(sc(a)):"-"}</b></td><td>${a?`<button class="sec" ${bt} onclick="ver('${esc(r.codigo)}')">Ver respostas</button><button class="sec" ${bt} onclick="liberar('${esc(r.codigo)}')">Liberar</button>`:""}<button class="sec" ${bt} onclick="excluir('${esc(r.codigo)}')">Excluir</button></td></tr>`}).join("");
+const bank=BANK.map(x=>`<tr><td>${x.id}</td><td>${esc(x.enunciado)}<br>${x.alt.map((t,k)=>`<span style="color:${k===x.correta?"var(--ac)":"var(--mut)"}">${"ABCD"[k]}) ${esc(t)}${k===x.correta?" (certa)":""}</span>`).join("<br>")}</td><td>${"ABCD"[x.correta]}</td><td><button class="sec" ${bt} onclick="ativar(${x.id},${!x.ativa})">${x.ativa?"Desativar":"Ativar"}</button></td></tr>`).join("");
+app.innerHTML=`<h1>Painel do professor</h1><button class="sec" onclick="menu()">Sair</button><button class="sec" onclick="refresh()">Atualizar dados</button><div class="err">${esc(msg)}</div>${detCard()}
 <div class="card"><h2>PIN do professor</h2><input id="np" placeholder="Novo PIN (mínimo 4 caracteres)"><button onclick="setPin()">Alterar PIN</button></div>
 <div class="card"><h2>1. Contas dos alunos</h2><p style="color:var(--mut)">Um nome por linha. O código de cada aluno é gerado e salvo no banco.</p>
 <textarea id="lst">${esc(DATA.map(r=>r.nome).join("\n"))}</textarea><button onclick="saveAl()">Gerar códigos e salvar</button></div>
 <div class="card"><h2>2. Valor da prova e de cada questão</h2><p>Valor total da prova: <select id="tot" style="width:auto" onchange="setTot(this.value)">${Array.from({length:11},(_,i)=>5+i/2).map(v=>`<option value="${v}"${v===T?" selected":""}>${fmt(v)}</option>`).join("")}</select> <span style="color:var(--mut)">(de 5 a 10, passos de 0,5; ao mudar, os pesos são redistribuídos)</span></p>
 <p>Soma das questões: <b class="${T>=5&&T<=10?"ok":"err"}">${fmt(T)}</b> ${T>=5&&T<=10?"":"(fora de 5 a 10: ajuste)"}</p>
+<p style="color:var(--mut)">O peso vale para a posição na prova (porta 1 a 10), pois cada aluno recebe questões diferentes.</p>
 <div class="wrap"><table><tr>${W.map((v,i)=>`<td>Q${i+1}<input class="w" type="number" min="0" max="10" step="0.5" value="${v}" onchange="setW(${i},this.value)"></td>`).join("")}</tr></table></div></div>
-<div class="card"><h2>3. Alunos e resultados</h2><div class="wrap"><table><tr><th>Aluno</th><th>Código</th><th>Situação</th><th>Acertos</th><th>Nota</th><th>Ações</th></tr>${rows}</table></div>
-<p style="color:var(--mut)">Reserva: se um aluno não conseguiu enviar, cole o código de entrega dele aqui, um por linha.</p><textarea id="imp"></textarea><button onclick="imp()">Importar</button></div>`}
-async function liberar(c){if(!confirm("Apagar a prova enviada deste aluno e permitir que ele refaça?"))return;try{await rpc("prof_liberar",{p_pin:PIN,p_codigo:c});await load();panel("Prova liberada. O aluno já pode entrar de novo.")}catch(e){panel("Erro: "+e.message)}}
-async function excluir(c){if(!confirm("Excluir este aluno e a prova dele? Não dá para desfazer."))return;try{await rpc("prof_excluir_aluno",{p_pin:PIN,p_codigo:c});await load();panel("Aluno excluído.")}catch(e){panel("Erro: "+e.message)}}
-async function saveAl(){const l=$("lst").value.split("\n").map(s=>s.trim()).filter(Boolean);try{await Promise.all(l.map(n=>rpc("prof_salvar_aluno",{p_pin:PIN,p_codigo:hash(norm(n)),p_nome:n})));await load();panel("Alunos salvos.")}catch(e){panel("Erro: "+e.message)}}
-async function setW(i,v){v=Math.round(parseFloat(v||0)*2)/2;try{await rpc("prof_salvar_peso",{p_pin:PIN,p_questao:i+1,p_peso:v});W[i]=v;panel()}catch(e){panel("Erro: "+e.message)}}
-async function setTot(v){const d=dist(parseFloat(v));try{await Promise.all(d.map((p,i)=>rpc("prof_salvar_peso",{p_pin:PIN,p_questao:i+1,p_peso:p})));W=d;panel()}catch(e){panel("Erro: "+e.message)}}
-async function setPin(){const p=$("np").value.trim();if(p.length<4)return alert("Use pelo menos 4 caracteres.");try{await rpc("prof_trocar_pin",{p_pin:PIN,p_novo:p});PIN=p;alert("PIN alterado.")}catch(e){alert("Não foi possível trocar o PIN. Rode o SQL extra no Supabase.")}}
-function imp(){const res=ls("res")||{};let bad=0;
-$("imp").value.split("\n").map(s=>s.trim()).filter(Boolean).forEach(l=>{try{const p=decodeURIComponent(escape(atob(l))).split("|"),ck=p.pop(),b=p.join("|");if(hash(b)!==ck)throw 0;const k=b.lastIndexOf("|"),a=b.slice(k+1).split("").map(Number);res[norm(b.slice(0,k))]={n:b.slice(0,k),a}}catch(e){bad++}});
-ls("res",res);panel(bad?bad+" código(s) inválido(s).":"")}
+<div class="card"><h2>3. Alunos e resultados</h2><div class="wrap"><table><tr><th>Aluno</th><th>Código</th><th>Situação</th><th>Acertos</th><th>Nota</th><th>Ações</th></tr>${rows}</table></div></div>
+<div class="card"><h2>4. Banco de questões (${BANK.filter(x=>x.ativa).length} ativas de ${BANK.length})</h2>
+<p style="color:var(--mut)">Cada aluno recebe 10 questões sorteadas entre as ativas. Quanto maior o banco, menos questões se repetem entre colegas. Evite ativar ou desativar questões durante a prova. A alternativa em verde é a certa (o aluno vê as alternativas embaralhadas).</p>
+<div class="wrap" style="max-height:320px;overflow-y:auto"><table><tr><th>Nº</th><th>Enunciado</th><th>Certa</th><th></th></tr>${bank}</table></div>
+<h2 style="margin-top:18px">Nova questão</h2>
+<textarea id="nq" placeholder="Enunciado"></textarea>
+${[0,1,2,3].map(i=>`<input id="na${i}" placeholder="Alternativa ${"ABCD"[i]}">`).join("")}
+<select id="nc" style="width:auto"><option value="0">Certa: A</option><option value="1">Certa: B</option><option value="2">Certa: C</option><option value="3">Certa: D</option></select>
+<button onclick="addQ()">Adicionar ao banco</button></div>`}
+
+let DET=null;
+async function ver(c){try{const rows=await rpc("prof_detalhe",{p_pin:PIN,p_codigo:c});const a=DATA.find(r=>r.codigo===c);DET={nome:a?a.nome:c,rows:rows||[]};panel();scrollTo(0,0)}catch(e){panel("Erro: "+e.message)}}
+function detCard(){if(!DET)return"";const n=DET.rows.filter(x=>x.acertou).length;
+return `<div class="card"><h2>Respostas de ${esc(DET.nome)}: ${n}/${DET.rows.length} certas</h2><div class="wrap"><table><tr><th>Porta</th><th>Questão</th><th>Marcou</th><th>Gabarito</th><th></th></tr>${DET.rows.map(x=>`<tr><td>${x.pos}</td><td>${esc(x.enunciado)}</td><td>${esc(x.marcada)}</td><td>${esc(x.certa)}</td><td><b class="${x.acertou?"ok":"err"}">${x.acertou?"Certa":"Errada"}</b></td></tr>`).join("")}</table></div><button class="sec" onclick="DET=null;panel()">Fechar</button></div>`}
+async function ativar(id,v){try{await rpc("prof_ativar",{p_pin:PIN,p_id:id,p_ativa:v});await load();panel()}catch(e){panel("Erro: "+e.message)}}
+async function addQ(){
+const e=$("nq").value.trim(),a=[0,1,2,3].map(i=>$("na"+i).value.trim()),c=+$("nc").value;
+if(!e||a.some(x=>!x))return panel("Preencha o enunciado e as 4 alternativas.");
+try{await rpc("prof_salvar_questao",{p_pin:PIN,p_enunciado:e,p_alt:a,p_correta:c});await load();panel("Questão adicionada ao banco.")}catch(x){panel("Erro: "+x.message)}}
+
 menu();
 </script>
 </body>
